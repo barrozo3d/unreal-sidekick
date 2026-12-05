@@ -3691,9 +3691,9 @@ This is the skill's growing knowledge base. Every ingested tutorial, article, an
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=_VEUioLmyPI
 - **Author:** Yusef28
-- **UE Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **UE Version:** Not specified (Shadertoy GLSL)
+- **Tags:** shaders, post-process, hlsl, materials, advanced
+- **Summary:** Shadertoy GLSL painterly (Monet) shader, a method to port into a UE post-process material: Voronoi cells each draw one box-SDF brush stroke coloured from the image; stroke style per HSV colour segment (incl. skin range Hue 0.46-0.68); impasto from a central-difference normal + 2D light; two detail layers; complementary hue shift fract(h+-0.5) toned down. Includes the rgbToHsv2 code and stroke slider values.
 - **File:** tutorials/i-tried-making-a-painterly-shader-based-on-claude-monet.md
 
 ---

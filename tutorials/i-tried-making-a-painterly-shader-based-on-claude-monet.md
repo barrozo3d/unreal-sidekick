@@ -4,13 +4,16 @@ source: YouTube
 url: https://www.youtube.com/watch?v=_VEUioLmyPI
 author: Yusef28
 ingested: 2026-12-05
-ue_version: "[PENDING]"
-tags: []
-extraction_status: pending
+ue_version: "Not specified (Shadertoy GLSL)"
+tags: [shaders, post-process, hlsl, materials, advanced]
+extraction_status: complete
 frames_dir: tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 21
+frame_status: complete
 uncertainty_frames: []
+grounding: key-steps-anchored (19/19 steps, 2026-12-05)
+uncited_frames: [frame_000]
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # I Tried Making a Painterly Shader Based on Claude Monet
@@ -23,12 +26,7 @@ uncertainty_frames: []
 
 ## Raw Data (for Claude Code extraction)
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py i-tried-making-a-painterly-shader-based-on-claude-monet <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Intro [0:00]
@@ -287,30 +285,81 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [1:07] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_000.jpg — voronoi cell colour sample
+- [1:14] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_001.jpg — voronoi shapes result
+- [1:58] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_002.jpg — box sdf stroke
+- [2:11] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_003.jpg — stroke ui dryness noise
+- [2:25] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_004.jpg — brush shape sine arcs
+- [2:36] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_005.jpg — pointillism trees
+- [3:00] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_006.jpg — central difference gradient
+- [3:09] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_007.jpg — impasto 2d lighting
+- [3:19] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_008.jpg — stroke vocabulary
+- [4:47] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_009.jpg — rgb to hsv function
+- [4:54] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_010.jpg — hsv threshold ui
+- [5:13] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_011.jpg — full segmentation
+- [5:37] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_012.jpg — skin detection
+- [5:58] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_013.jpg — pipeline recap code
+- [6:17] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_014.jpg — first result bad
+- [6:34] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_015.jpg — final strokes
+- [8:27] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_016.jpg — cathedral impasto
+- [8:51] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_017.jpg — two detail layers
+- [9:04] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_018.jpg — house scene
+- [10:02] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_019.jpg — hue shift complement code
+- [10:21] tutorials/frames/i-tried-making-a-painterly-shader-based-on-claude-monet/frame_020.jpg — complementary colours compare
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+Screen-space painterly (Monet / impressionist) fragment shader: a Voronoi grid places one SDF brush stroke per cell coloured from the image, stroke style is chosen per HSV colour segment, impasto comes from a central-difference normal of the stroke height lit by a 2D light, and complementary hue shifts add Monet's colour vibration.
 
 ### Summary
-[PENDING EXTRACTION]
+This video demonstrates a technique. It is written in GLSL in Shadertoy, not in Unreal Engine, so it is a method reference to be ported (to an Unreal post-process material with a Custom HLSL node). The viewer learns how to build a stroke "vocabulary" from box SDFs, segment an image by hue/saturation/value ranges (including skin), drive stroke type per segment, fake raised paint (impasto) with a derived normal map, and shift stroke hues toward complements. Sponsor segment 6:37-7:57 carries no technique.
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. **Voronoi grid as the stroke layout.** Each Voronoi cell samples the source image colour at its cell coordinate and fills its shape with that colour, giving an organic grid of dabs with no discontinuities [frame_001] [transcript 0:59-1:13].
+2. **Start a stroke from a box (rectangle) SDF.** The SDF distance gives a nested gradient inside the rectangle that later becomes the stroke's height/shape [frame_002] [transcript 1:57].
+3. **Shape the stroke with parameters.** The Shadertoy UI exposes Dry, Noise, Brush, Box Gradient, Phase, Sin Amp, Length and Width. One state reads Dry 0.20, Noise 0.53, Brush 0.55, Box Gra 0.35, Phase 0.18, Sin Amp 0.40 [frame_003]; another reads Dry 0.00, Noise 0.00, Brush 0.01, Box Gra 0.00, Phase 0.48, Sin Amp 0.71, Length 0.28, Width 0.14 [frame_004]. Dryness = how fast paint runs out along the stroke (scumbling); Noise = organic breakup; Brush = pushes the box ends out; Sin Amp/Phase = sine-wave arcs for water and clouds [transcript 2:11-2:27].
+4. **Pointillism = the short stroke taken to the extreme** (tiny dabs), used for Monet's trees [frame_005] [transcript 2:29-2:35].
+5. **Impasto: derive a normal from the stroke height** with the central-difference method in X and Y (finite-difference derivative shown on screen) [frame_006] [transcript 2:57-3:01]. The height is the SDF brightness.
+6. **Light the strokes with a 2D lighting model** using that gradient as a normal map, giving a bump/relief look [frame_007] [transcript 3:04-3:08].
+7. **Build a stroke vocabulary:** hard-code several stroke types (rounder ends, more curve, more impasto) and preview them side by side as painted swatches [frame_008] [transcript 3:11-3:23].
+8. **Convert RGB to HSV** with the `rgbToHsv2` function shown on screen (vec4 K = (0, -1/3, 2/3, -1); two `mix`/`step` swaps; e = 1e-10) [frame_009] [transcript 4:45].
+9. **Threshold hue, saturation and value** with min/max sliders to isolate a feature; the UI shows Hue, Sat, Val ranges plus Horizon and FG/BG controls [frame_010] [transcript 4:52-5:06].
+10. **Hard-code the found ranges to segment the whole image** (sky, clouds, grass each get an ID colour) [frame_011] [transcript 5:09-5:16].
+11. **Skin detection by HSV range** (on screen: Hue 0.46-0.68, Sat 0-1, Val 0-1), tuned per skin tones; similar-coloured objects get caught too [frame_012] [transcript 5:29-5:48].
+12. **Pipeline:** segment the image, pass the segment ID per Voronoi cell to the stroke function, an if-block picks stroke parameters per ID, draw; mix this frame's stroke height with last frame's (temporal stability), then apply impasto at the end. The segment-ID map is shown with a hue legend [frame_013] [transcript 5:54-6:13].
+13. **First result looked bad** (lighting function and textures); strokes were replaced with cleaner ones from the author's Van Gogh shader [frame_014] [transcript 6:15-6:31].
+14. **Tuned result** on a grass-and-sky scene [frame_015] [transcript 6:32].
+15. **Per-scene art direction:** cathedral with stronger impasto on the building, grass strokes rotated horizontal, flat sky with some impasto in the clouds [frame_016] [transcript 8:24-8:37].
+16. **Two detail layers:** one large-stroke layer for low-detail areas and one smaller layer for high-detail areas, chosen by a mip-map edge-detection hack; wheat strokes vertical, clouds more impasto [frame_017] [transcript 8:38-8:53].
+17. **Most detailed segmentation (house scene):** curved strokes on water, upright strokes on grass, metallic-looking impasto clouds [frame_018] [transcript 8:57-9:13].
+18. **Complementary colours:** convert to HSV and add or subtract 0.5 from hue with `fract` to wrap, randomly up or down per stroke, toned down because Monet's complements are subtle. The hue wheel is shown [frame_019] [transcript 9:56-10:11].
+19. **Compare with and without complements** (split screen); the complement version reads more like outdoor light [frame_020] [transcript 10:19-10:30].
+
+Uncited frame: frame_000 (intro, a dark unprocessed shot; carries no technique).
 
 ### UE Systems / Blueprints / Settings
-[PENDING EXTRACTION]
+Not Unreal: Shadertoy GLSL fragment shader, single image/video pass with a previous-frame buffer. Values read from frames:
+- Stroke UI: Dry, Noise, Brush, Box Gra(dient), Phase, Sin Amp, Length, Width; e.g. 0.20 / 0.53 / 0.55 / 0.35 / 0.18 / 0.40 [frame_003].
+- HSV threshold UI: Hue min/max, Sat min/max, Val min/max, Horizon, FG BG [frame_010]; skin preset Hue 0.46-0.68 [frame_012].
+- `rgbToHsv2(vec3 c)`: K = vec4(0.0, -1.0/3.0, 2.0/3.0, -1.0); p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g)); q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r)); d = q.x - min(q.w, q.y); e = 1e-10; return vec3(abs(q.z + (q.w - q.y)/(6.0*d + e)), d/(q.x + e), q.x) [frame_009].
+- Complement: hue = fract(hue +/- 0.5), applied at reduced strength [transcript 9:56-10:11].
+Porting to Unreal (not in the video): a Post Process Material with a Custom node; the previous-frame height mix has no direct equivalent in a post material.
 
 ### Difficulty
-[PENDING EXTRACTION]
+Advanced
 
 ### UE Version
-[PENDING EXTRACTION]
+Not specified (not an Unreal video; Shadertoy GLSL).
 
 ### Tags
-[PENDING EXTRACTION]
+shaders, post-process, hlsl, materials, advanced
 
 ---
 
 ## Related Entries
-[PENDING EXTRACTION]
+- [The Backrooms in UE5 (VHS post-process material)](https://www.youtube.com/watch?v=g4DIDafH4lM) - another full-screen post-process material look, the Unreal home this shader would be ported into.
