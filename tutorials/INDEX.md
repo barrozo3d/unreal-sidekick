@@ -3686,6 +3686,16 @@ This is the skill's growing knowledge base. Every ingested tutorial, article, an
 - **Summary:** 29-minute full environment build driven from the Dash toolbar: Create Terrain and Edit Blend Material (Global Tiling 2.8, Enable Breakup Tiling); Draw Curve into Terrain Tool Curve Deformation (Edit Table, Width, Falloff, Project Curves); Road tool (Width, Inside Height, Border Height); Modeling Mode Attribs Paint Vertex Colors on the R channel only; Surface Scatter and Path Scatter carved back with Proximity Mask and Object Mask so grass and trees clear the road, cabin and paths; scatter Edit Table for a mid-layer of bushes (density 0.1); create vines on selection (growth instance, growth size, seed); RVT blending via Edit Material Enable Virtual Texture (Slope, Edge Blend, Blend Falloff, Noise); Create Fog Card with Cloud Brightness balanced against the Exponential Height Fog; DashCineCameraV2 at focal length 24 with grading presets; Create Falling Leaves. Also r.raytracing.normalbias 5 for terrain shadow artifacts.
 - **File:** tutorials/full-ue5-forest-cabin-tutorial---procedural-tools-more.md
 
+
+### I Tried Making a Painterly Shader Based on Claude Monet
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=_VEUioLmyPI
+- **Author:** Yusef28
+- **UE Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/i-tried-making-a-painterly-shader-based-on-claude-monet.md
+
 ---
 
 ## Tag Reference
